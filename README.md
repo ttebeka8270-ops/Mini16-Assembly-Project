@@ -9,9 +9,9 @@ Python 3.10 or newer. No external packages are required.
 ## Run a program
 
 ```bash
-python mini16.py examples/add.m16
-python mini16.py examples/count.m16
-python mini16.py examples/memory.m16
+python mini16.py add.m16
+python mini16.py count.m16
+python mini16.py memory.m16
 ```
 
 The simulator prints values written to output port 0 and the final register state.
@@ -47,18 +47,18 @@ Actual result: output `12`; final `R3 = 12`.
 
 ### Example 2: counting loop
 
-Input program: `examples/count.m16`, which uses a label, `CMP`, `JZ`, `JMP`, and repeated arithmetic.
+Input program: `count.m16`, which uses a label, `CMP`, `JZ`, `JMP`, and repeated arithmetic.
 
 Expected result: output `1, 2, 3, 4, 5`.
 
 Actual result: output `1, 2, 3, 4, 5`; final `R1 = 5` and `R2 = 5`.
 
-An additional memory demonstration is included in `examples/memory.m16`: it stores 42 at address `0x20`, loads it into `R2`, and outputs 42.
+An additional memory demonstration is included in `memory.m16`: it stores 42 at address `0x20`, loads it into `R2`, and outputs 42.
 
 ## Repository contents
 
 - `mini16.py` — assembler, instruction encoder, simulator, and command-line runner.
-- `examples/` — demonstration programs.
+- `add.m16`, `count.m16`, and `memory.m16` — demonstration programs.
 - `test_mini16.py` — automated tests.
 - `REPORT.md` — project report draft.
 - `PRESENTATION.md` — five-slide presentation content.

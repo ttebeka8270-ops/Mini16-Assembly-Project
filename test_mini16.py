@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from mini16 import Mini16Error, Machine, assemble, run_source
 
 class Mini16Tests(unittest.TestCase):
@@ -8,7 +9,8 @@ class Mini16Tests(unittest.TestCase):
         self.assertEqual(m.reg[3], 12)
 
     def test_count_loop(self):
-        with open('examples/count.m16') as f: m = run_source(f.read())
+        path = Path('count.m16') if Path('count.m16').exists() else Path('examples/count.m16')
+        with path.open() as f: m = run_source(f.read())
         self.assertEqual([v for p, v in m.outputs], [1, 2, 3, 4, 5])
 
     def test_store_load(self):
