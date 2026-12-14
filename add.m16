@@ -1,0 +1,6 @@
+; Example 1: add two numbers
+LDI R1, 7
+LDI R2, 5
+ADD R3, R1, R2
+OUT R3, 0
+HALT

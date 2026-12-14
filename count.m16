@@ -1,0 +1,12 @@
+; Example 2: count from 1 through 5
+LDI R1, 1
+LDI R2, 5
+LOOP:
+OUT R1, 0
+CMP R1, R2
+JZ DONE
+LDI R3, 1
+ADD R1, R1, R3
+JMP LOOP
+DONE:
+HALT

@@ -1,0 +1,7 @@
+; Extra example: store and load
+LDI R1, 42
+STORE R1, 0x20
+LDI R1, 0
+LOAD R2, 0x20
+OUT R2, 0
+HALT
